@@ -25,6 +25,8 @@ let nextId = 1;
 let pasteCount = 0;
 // リスト内ドラッグ中の要素ID（ファイルドロップと区別するため）
 let draggingId = null;
+// 背景色（null の時は透明）
+let bgValue = null;
 
 // ===== DOM 参照 =====
 const $ = (id) => document.getElementById(id);
@@ -37,8 +39,9 @@ const heightMode = $('heightMode');
 const alignRow = $('alignRow');
 const vAlign = $('vAlign');
 const gapInput = $('gap');
-const transparentBg = $('transparentBg');
-const bgColor = $('bgColor');
+const bgOptions = $('bgOptions');
+const bgButtons = Array.from(bgOptions.querySelectorAll('.bg-option'));
+const bgCode = $('bgCode');
 const formatSelect = $('format');
 const qualityRow = $('qualityRow');
 const qualityInput = $('quality');
@@ -254,9 +257,7 @@ function getSettings() {
     vAlign: vAlign.value,
     gap: Math.max(0, Math.floor(Number(gapInput.value) || 0)),
     // JPEG は透明非対応のため、透明指定時は白で塗りつぶす
-    background: transparentBg.checked
-      ? (format === 'image/jpeg' ? '#ffffff' : null)
-      : bgColor.value,
+    background: bgValue ?? (format === 'image/jpeg' ? '#ffffff' : null),
     format,
     quality: Number(qualityInput.value),
   };
@@ -383,7 +384,10 @@ function showMessage(text) {
 function updateSettingsUI() {
   // 縦位置は高さ揃えなしの時のみ有効
   alignRow.hidden = heightMode.value !== 'none';
-  bgColor.disabled = transparentBg.checked;
+  // 背景ボタンの選択状態を反映
+  bgButtons.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String((btn.dataset.bg || null) === bgValue));
+  });
   // 品質は非可逆形式の時のみ表示
   qualityRow.hidden = formatSelect.value === 'image/png';
   qualityLabel.textContent = Number(qualityInput.value).toFixed(2);
@@ -448,11 +452,42 @@ clearBtn.addEventListener('click', clearItems);
 downloadBtn.addEventListener('click', download);
 
 // 設定変更時は即時再描画
-[heightMode, vAlign, gapInput, transparentBg, bgColor, formatSelect, qualityInput]
+[heightMode, vAlign, gapInput, formatSelect, qualityInput]
   .forEach((el) => el.addEventListener('input', () => {
     updateSettingsUI();
     render();
   }));
+
+// カラーコードを #rrggbb 形式に正規化する（不正な値は null）
+function normalizeColorCode(text) {
+  const m = text.trim().match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/i);
+  if (!m) return null;
+  let hex = m[1].toLowerCase();
+  // 3桁表記は6桁に展開
+  if (hex.length === 3) hex = hex.split('').map((c) => c + c).join('');
+  return `#${hex}`;
+}
+
+// 背景ボタン押下で背景色を切り替え（data-bg が空なら透明）
+bgButtons.forEach((btn) => btn.addEventListener('click', () => {
+  bgValue = btn.dataset.bg || null;
+  // 入力欄にも選択した色を反映（透明時は空欄）
+  bgCode.value = bgValue ?? '';
+  bgCode.classList.remove('invalid');
+  updateSettingsUI();
+  render();
+}));
+
+// カラーコード入力：正しい値の時のみ背景色に反映
+bgCode.addEventListener('input', () => {
+  const color = normalizeColorCode(bgCode.value);
+  // 空欄は未入力として赤枠にしない
+  bgCode.classList.toggle('invalid', color === null && bgCode.value.trim() !== '');
+  if (color === null) return;
+  bgValue = color;
+  updateSettingsUI();
+  render();
+});
 
 // 初期表示
 refresh();

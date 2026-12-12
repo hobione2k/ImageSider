@@ -69,12 +69,27 @@
         <label>余白 (px)
           <input id="gap" type="number" min="0" step="1" value="0">
         </label>
-        <label>背景
-          <span class="inline">
-            <label class="check"><input id="transparentBg" type="checkbox" checked>透明</label>
-            <input id="bgColor" type="color" value="#ffffff" disabled>
+        <!-- 背景：透明 / 白 / グレー / 黒 をボタンで選択（data-bg が空なら透明） -->
+        <div class="setting-row">
+          <span id="bgLabel">背景</span>
+          <span id="bgOptions" class="bg-options" role="group" aria-labelledby="bgLabel">
+            <button type="button" class="bg-option" data-bg="" aria-pressed="true" title="透明" aria-label="透明">
+              <span class="checker-icon" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="bg-option" data-bg="#ffffff" aria-pressed="false" title="白" aria-label="白">
+              <span class="color-swatch" style="background: #ffffff" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="bg-option" data-bg="#808080" aria-pressed="false" title="グレー" aria-label="グレー">
+              <span class="color-swatch" style="background: #808080" aria-hidden="true"></span>
+            </button>
+            <button type="button" class="bg-option" data-bg="#000000" aria-pressed="false" title="黒" aria-label="黒">
+              <span class="color-swatch" style="background: #000000" aria-hidden="true"></span>
+            </button>
+            <!-- カラーコード入力（#rgb / #rrggbb、# は省略可） -->
+            <input id="bgCode" class="bg-code" type="text" placeholder="#rrggbb" maxlength="7"
+              spellcheck="false" autocomplete="off" title="カラーコード" aria-label="カラーコード">
           </span>
-        </label>
+        </div>
       </div>
     </section>
 

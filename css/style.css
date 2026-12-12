@@ -359,7 +359,8 @@ button:disabled {
   gap: 10px;
 }
 
-.settings > label {
+.settings > label,
+.settings > .setting-row {
   display: grid;
   grid-template-columns: 7.5em 1fr;
   align-items: center;
@@ -381,16 +382,61 @@ button:disabled {
   color: var(--text);
 }
 
-.inline {
+/* 背景選択ボタンの並び */
+.bg-options {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 6px;
 }
 
-.check {
-  display: flex;
+/* 背景選択ボタン（選択中はアクセント色の枠で強調） */
+.bg-option {
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  padding: 4px;
+}
+
+.bg-option[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* カラーコード入力欄 */
+.bg-code {
+  width: 6.5em;
+  font: inherit;
+  font-family: monospace;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+/* 入力中のカラーコードが不正な時は赤枠 */
+.bg-code.invalid {
+  border-color: var(--danger);
+}
+
+/* 背景色の見本 */
+.color-swatch {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+/* 透明を表す市松模様アイコン（一般的なグレー×白の格子） */
+.checker-icon {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: repeating-conic-gradient(#c8c8c8 0% 25%, #ffffff 0% 50%) 0 0 / 10px 10px;
 }
 
 /* ===== プレビュー ===== */
