@@ -1,0 +1,407 @@
+/* ===== 基本設定（ライトテーマ） ===== */
+:root {
+  color-scheme: light;
+  --bg: #f4f5f7;
+  --panel: #ffffff;
+  --text: #1f2328;
+  --muted: #6b7280;
+  --border: #d8dbe0;
+  --accent: #2563eb;
+  --accent-weak: #e8efff;
+  --danger: #dc2626;
+  /* 入力欄の背景 */
+  --input-bg: #ffffff;
+  /* 透明部分表示用の市松模様の2色 */
+  --checker-a: #eceef1;
+  --checker-b: #ffffff;
+  /* プレビュー上の案内文の背景 */
+  --overlay: rgba(255, 255, 255, 0.85);
+  --canvas-edge: rgba(0, 0, 0, 0.15);
+}
+
+/* ===== ダークテーマ ===== */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #16181d;
+  --panel: #1f2228;
+  --text: #e6e8eb;
+  --muted: #9aa1ac;
+  --border: #3a3f48;
+  --accent: #3b82f6;
+  --accent-weak: #1e2a44;
+  --danger: #f87171;
+  --input-bg: #2a2e35;
+  --checker-a: #2a2d33;
+  --checker-b: #353941;
+  --overlay: rgba(31, 34, 40, 0.85);
+  --canvas-edge: rgba(255, 255, 255, 0.2);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1, h2 {
+  margin: 0;
+}
+
+h2 {
+  font-size: 1rem;
+}
+
+/* ===== ヘッダー ===== */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 {
+  font-size: 1.3rem;
+}
+
+.app-header p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ===== 2カラムレイアウト ===== */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 380px) 1fr;
+  gap: 16px;
+  padding: 16px 24px;
+  align-items: start;
+}
+
+/* 狭い画面では1カラム */
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: 1fr;
+    padding: 12px;
+  }
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hint {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.count {
+  font-weight: normal;
+  color: var(--muted);
+  font-size: 0.85rem;
+  margin-left: 4px;
+}
+
+/* ===== ドロップエリア ===== */
+.drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.drop-zone p {
+  margin: 4px 0;
+}
+
+.drop-zone:hover,
+.drop-zone:focus,
+.drop-zone.dragover {
+  border-color: var(--accent);
+  background: var(--accent-weak);
+  outline: none;
+}
+
+/* ===== 画像リスト ===== */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.image-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+
+.image-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  cursor: grab;
+}
+
+.image-item.dragging {
+  opacity: 0.4;
+}
+
+.image-item.drop-before {
+  box-shadow: 0 -3px 0 var(--accent);
+}
+
+.image-item.drop-after {
+  box-shadow: 0 3px 0 var(--accent);
+}
+
+.image-item .index {
+  width: 1.6em;
+  text-align: right;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* サムネイル（透明部分が分かるよう市松模様の背景） */
+.image-item img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: repeating-conic-gradient(var(--checker-a) 0% 25%, var(--checker-b) 0% 50%) 50% / 10px 10px;
+  flex-shrink: 0;
+}
+
+.image-item .info {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.85rem;
+}
+
+.image-item .name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.image-item .dim {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.image-item .actions {
+  display: flex;
+  gap: 2px;
+}
+
+/* ===== ボタン ===== */
+button {
+  font: inherit;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--text);
+  padding: 6px 12px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: bold;
+}
+
+/* 保存操作（出力形式＋ダウンロードボタン）を横並びにする */
+.save-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: stretch;
+  gap: 6px;
+}
+
+/* プレビュー見出し行は幅不足時に折り返す */
+.preview-panel .list-header {
+  flex-wrap: wrap;
+}
+
+/* 品質スライダー（ラベル・スライダー・数値を横並び） */
+.quality-control {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.quality-control[hidden] {
+  display: none;
+}
+
+.quality-control input[type="range"] {
+  width: 100px;
+}
+
+/* 数値の桁変化で幅が揺れないよう等幅数字にする */
+.quality-control span {
+  min-width: 2.6em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+/* 出力形式セレクト（ボタンと高さを揃える） */
+.save-tools select {
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+/* ダウンロードボタン（アイコンのみ） */
+.btn-download {
+  /* 出力形式との間隔を広げる（gap 6px ＋ 6px） */
+  margin-left: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+}
+
+/* テーマ切替ボタン（アイコンのみ） */
+.btn-theme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+}
+
+/* ライト時は月、ダーク時は太陽を表示 */
+.btn-theme .icon-sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .btn-theme .icon-sun {
+  display: block;
+}
+
+:root[data-theme="dark"] .btn-theme .icon-moon {
+  display: none;
+}
+
+.btn-icon {
+  padding: 2px 7px;
+  font-size: 0.8rem;
+}
+
+.btn-icon.delete {
+  color: var(--danger);
+}
+
+/* ===== 設定フォーム ===== */
+.settings {
+  display: grid;
+  gap: 10px;
+}
+
+.settings > label {
+  display: grid;
+  grid-template-columns: 7.5em 1fr;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.settings > label[hidden] {
+  display: none;
+}
+
+.settings select,
+.settings input[type="number"] {
+  font: inherit;
+  padding: 4px 6px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+.inline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ===== プレビュー ===== */
+.preview-area {
+  overflow: auto;
+  max-height: 75vh;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px;
+  min-height: 200px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  /* 透明部分が分かるよう市松模様 */
+  background: repeating-conic-gradient(var(--checker-a) 0% 25%, var(--checker-b) 0% 50%) 50% / 16px 16px;
+}
+
+.preview-area canvas {
+  max-width: 100%;
+  height: auto;
+  box-shadow: 0 0 0 1px var(--canvas-edge);
+}
+
+.preview-area .hint {
+  margin: auto;
+  background: var(--overlay);
+  padding: 4px 8px;
+}
+
+.message {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 0.85rem;
+  color: var(--danger);
+}
