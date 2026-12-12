@@ -62,13 +62,26 @@ h2 {
 
 /* ===== ヘッダー ===== */
 .app-header {
-  display: flex;
-  justify-content: space-between;
+  /* 3列グリッド（左余白・タイトル・右ボタン）でタイトルを画面中央に配置 */
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 12px;
   padding: 16px 24px;
   background: var(--panel);
   border-bottom: 1px solid var(--border);
+}
+
+/* タイトル・説明文は中央列に中央揃えで表示 */
+.app-header > div {
+  grid-column: 2;
+  text-align: center;
+}
+
+/* テーマ切替ボタンは右列の右端に配置 */
+.app-header > .btn-theme {
+  grid-column: 3;
+  justify-self: end;
 }
 
 .app-header h1 {
