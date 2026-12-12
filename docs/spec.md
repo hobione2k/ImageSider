@@ -56,6 +56,7 @@ docs/spec.md    仕様書
 
 * 設定・リスト変更時に結合結果を自動再描画
 * 出力サイズ（幅 × 高さ）を表示
+* 画像未読込み時はプレビュー領域を左パネルと同じ高さで表示
 * 「ダウンロード」で `combined_YYYYMMDD_HHMMSS.<拡張子>` として保存
 
 ### テーマ
@@ -64,6 +65,13 @@ docs/spec.md    仕様書
 * 初期値：保存済みの選択 → OS のカラースキーム設定 → ライト の優先順
 * 選択は `localStorage` に保存（利用不可の環境では保存せず動作継続）
 * テーマは画面表示のみに適用し、出力画像には影響しない
+
+### フッター
+
+* 画面下端に以下のリンクを表示（別タブで開く）
+  * コンテンツが画面高さに満たない場合もビューポート下端に配置
+  * Repository：<https://github.com/hobione2k/ImageSider>
+  * MIT License：<https://github.com/hobione2k/ImageSider/blob/main/LICENSE>
 
 ## 制約
 

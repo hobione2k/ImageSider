@@ -46,6 +46,10 @@ body {
   font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", sans-serif;
   background: var(--bg);
   color: var(--text);
+  /* フッターを画面下部に配置するため縦方向の flex にする */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
 h1, h2 {
@@ -84,6 +88,10 @@ h2 {
   gap: 16px;
   padding: 16px 24px;
   align-items: start;
+  /* 行の高さはコンテンツに合わせる（余った高さで行を伸ばさない） */
+  align-content: start;
+  /* 残りの高さを埋め、フッターを下端へ押し下げる */
+  flex: 1;
 }
 
 /* 狭い画面では1カラム */
@@ -387,6 +395,17 @@ button:disabled {
   background: repeating-conic-gradient(var(--checker-a) 0% 25%, var(--checker-b) 0% 50%) 50% / 16px 16px;
 }
 
+/* 画像未読込み時（canvas 非表示）はプレビューパネルを左パネルと同じ高さに伸ばす */
+.preview-panel:has(canvas[hidden]) {
+  align-self: stretch;
+}
+
+/* 伸ばしたパネルの残り高さをプレビュー領域で埋める */
+.preview-panel:has(canvas[hidden]) .preview-area {
+  flex: 1;
+  max-height: none;
+}
+
 .preview-area canvas {
   max-width: 100%;
   height: auto;
@@ -404,4 +423,27 @@ button:disabled {
   min-height: 1.2em;
   font-size: 0.85rem;
   color: var(--danger);
+}
+
+/* ===== フッター ===== */
+.app-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px 20px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* フッターのリンク（テーマの文字色に合わせ、ホバーでアクセント色） */
+.app-footer a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.app-footer a:hover,
+.app-footer a:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
 }
