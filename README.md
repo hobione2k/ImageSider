@@ -2,6 +2,8 @@
 
 画像を順番に横方向に結合するWebツール
 
+https://hobione2k.github.io/ImageSider/
+
 ## 使い方
 
 1. `index.html` をブラウザで開く
